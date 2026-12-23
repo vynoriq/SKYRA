@@ -16,6 +16,8 @@
 
 You can talk or type to SKYRA. It plans your day, remembers what you tell it, finds and opens files and apps, and can press buttons for you. Everything appears in a sharp 4K cockpit over your desktop: live processor, memory and storage, a voice matrix, alerts, and the Falcon Eye in the centre.
 
+**Keywords:** AI voice assistant for Windows, desktop assistant, sci-fi HUD, futuristic 4K interface, sky dive mode, offline AI, local LLM, Hindi and Hinglish voice assistant, free and open source.
+
 ## What it does
 
 - **Talk or type** in English, Hindi or Hinglish.

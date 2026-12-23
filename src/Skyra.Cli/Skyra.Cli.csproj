@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><AssemblyName>skyra-cli</AssemblyName><RootNamespace>Skyra.Cli</RootNamespace></PropertyGroup>
+  <ItemGroup><ProjectReference Include="..\Skyra.Core\Skyra.Core.csproj" /></ItemGroup>
+</Project>

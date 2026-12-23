@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Skyra.Live</RootNamespace>
+    <ApplicationManifest>..\..\src\Skyra.Shell\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Skyra.Hands\Skyra.Hands.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/skyra_icon_256.png" alt="SKYRA icon" width="160">
+
 # SKYRA
 
 **A personal assistant for Windows with a 4K glass cockpit and the Falcon Eye at its heart**

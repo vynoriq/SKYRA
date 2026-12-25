@@ -17,6 +17,13 @@
 
 </div>
 
+## In short
+
+- **What it does:** A voice and text assistant for Windows. It plans your day, remembers what you tell it, finds and opens files and apps, and can press buttons for you, all shown in a 4K cockpit over your desktop.
+- **Why use it:** One assistant for daily PC tasks that you can run with an offline AI on your own computer, in English, Hindi or Hinglish, free and open source.
+- **Price:** Free. More free tools and software at [vynoriq.com](https://vynoriq.com).
+
+
 You can talk or type to SKYRA. It plans your day, remembers what you tell it, finds and opens files and apps, and can press buttons for you. Everything appears in a sharp 4K cockpit over your desktop: live processor, memory and storage, a voice matrix, alerts, and the Falcon Eye in the centre.
 
 **Keywords:** AI voice assistant for Windows, desktop assistant, sci-fi HUD, futuristic 4K interface, sky dive mode, offline AI, local LLM, Hindi and Hinglish voice assistant, free and open source.

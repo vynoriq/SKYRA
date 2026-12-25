@@ -23,7 +23,7 @@ public static class Program
         // Drawn text with no accessible button behind it: only text recognition can find this one.
         var drawn = new Border { Background = Brushes.White, Width = 260, Height = 46, HorizontalAlignment = HorizontalAlignment.Left, Child = new Painted() }; drawn.MouseLeftButtonUp += (_, _) => log.Text = "painted pressed"; p.Children.Add(drawn);
         p.Children.Add(log);
-        var w = new Window { Title = "SKYRA practice window", Width = 460, Height = 520, Left = 60, Top = 60, Content = p, Topmost = false };
+        var w = new Window { Title = "SKYRA practice window", Width = 460, Height = 520, Left = Environment.GetEnvironmentVariable("SKYRA_OFFSCREEN") != null ? -12000 : 60, Top = 60, Content = p, Topmost = false, ShowInTaskbar = Environment.GetEnvironmentVariable("SKYRA_OFFSCREEN") == null };   // SKYRA_OFFSCREEN: test without showing anything
         var t = new DispatcherTimer { Interval = TimeSpan.FromMinutes(3) }; t.Tick += (_, _) => w.Close(); t.Start();
         new Application().Run(w);
     }

@@ -9,6 +9,9 @@
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
 ![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+[![Website](https://img.shields.io/badge/website-vynoriq.com-0B6E99)](https://vynoriq.com/software/)
+
+**[vynoriq.com](https://vynoriq.com/software/)** · More free software by Vynoriq
 
 ![The SKYRA cockpit](docs/images/cockpit.jpg)
 
@@ -78,3 +81,7 @@ How it is put together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 ## Licence
 
 The code is under the [MIT licence](LICENSE). SKYRA began from an open-source MIT project, whose copyright notice is kept in [LICENSE](LICENSE). Other people's work inside it is listed in [docs/THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md).
+
+## Website
+
+SKYRA is made by [Vynoriq](https://vynoriq.com). More free apps and tools: **[vynoriq.com/software](https://vynoriq.com/software/)**

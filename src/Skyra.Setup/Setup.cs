@@ -18,8 +18,8 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("SKYRA Setup")]
 [assembly: AssemblyProduct("SKYRA")]
-[assembly: AssemblyVersion("0.9.0.0")]
-[assembly: AssemblyFileVersion("0.9.0.0")]
+[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyFileVersion("1.0.0.0")]
 
 static class Setup
 {
@@ -134,28 +134,34 @@ static class Setup
 
 sealed class Window : Form
 {
-    static readonly Color Ground = Color.FromArgb(10, 13, 18), Ice = Color.FromArgb(241, 246, 249), Mist = Color.FromArgb(169, 176, 181), Blue = Color.FromArgb(90, 190, 255);
+    static readonly Color Ground = Color.FromArgb(5, 13, 30), Ice = Color.FromArgb(236, 246, 255), Mist = Color.FromArgb(150, 178, 205), Blue = Color.FromArgb(70, 185, 255), Gold = Color.FromArgb(255, 165, 60);
     [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr h, int a, ref int v, int n);
     readonly Label _say; readonly Button _go; readonly TextBox _dir; readonly CheckBox _a, _b, _c; readonly Panel _bar, _fill; readonly bool _remove; bool _busy, _done; string _at;
 
     public Window(bool remove, string dir)
     {
-        _remove = remove; _at = dir; Text = remove ? "Remove SKYRA" : "SKYRA Setup"; AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi; ClientSize = new Size(600, remove ? 300 : 430); BackColor = Ground; ForeColor = Ice; Font = new Font("Segoe UI", 10.5f); FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false; StartPosition = FormStartPosition.CenterScreen; Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
-        Say("SKYRA", 40, 26, 24, Ice); Say(remove ? "Remove it from this PC?" : "Version " + Setup.Version + ". A personal assistant for Windows.", 42, 78, 10.5f, Mist);
+        _remove = remove; _at = dir; Text = remove ? "Remove SKYRA" : "SKYRA Setup"; AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi; ClientSize = new Size(600, remove ? 300 : 440); BackColor = Ground; ForeColor = Ice; Font = new Font("Segoe UI", 10.5f); FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false; StartPosition = FormStartPosition.CenterScreen; Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+        Mark(); Say("SKYRA", 120, 16, 22, Ice); Say(remove ? "Remove it from this PC?" : "Version " + Setup.Version + "  ·  personal assistant for Windows", 122, 66, 10.5f, Mist);
+        Controls.Add(new Panel { Left = 0, Top = 0, Width = ClientSize.Width, Height = 3, BackColor = Blue }); Controls.Add(new Panel { Left = 0, Top = 3, Width = 120, Height = 2, BackColor = Gold });
         if (!remove)
         {
-            Say("Install in", 42, 124, 10.5f, Mist); _dir = new TextBox { Text = dir, Left = 44, Top = 152, Width = 410, BackColor = Color.FromArgb(22, 28, 36), ForeColor = Ice, BorderStyle = BorderStyle.FixedSingle, AccessibleName = "Install in" }; Controls.Add(_dir);
-            var other = Press("Change", 466, 148, 92, false); other.Click += delegate { using (var d = new FolderBrowserDialog { Description = "Where should SKYRA be installed?" }) if (d.ShowDialog(this) == DialogResult.OK) try { _dir.Text = Setup.Proper(d.SelectedPath); } catch (Exception e) { _say.Text = e.Message; } };
-            _a = Tick("Shortcut on the desktop", 198, true); _b = Tick("Start with Windows", 230, false); _c = Tick("Open SKYRA when this is done", 262, true);
+            Say("Install in", 42, 128, 10.5f, Mist); _dir = new TextBox { Text = dir, Left = 44, Top = 156, Width = 410, BackColor = Color.FromArgb(10, 26, 52), ForeColor = Ice, BorderStyle = BorderStyle.FixedSingle, AccessibleName = "Install in" }; Controls.Add(_dir);
+            var other = Press("Change", 466, 152, 92, false); other.Click += delegate { using (var d = new FolderBrowserDialog { Description = "Where should SKYRA be installed?" }) if (d.ShowDialog(this) == DialogResult.OK) try { _dir.Text = Setup.Proper(d.SelectedPath); } catch (Exception e) { _say.Text = e.Message; } };
+            _a = Tick("Shortcut on the desktop", 204, true); _b = Tick("Start with Windows", 236, false); _c = Tick("Open SKYRA when this is done", 268, true);
         }
-        else { _a = Tick("Also delete my memory, saved keys and downloaded models", 124, false); }
-        _bar = new Panel { Left = 44, Top = ClientSize.Height - 122, Width = 512, Height = 4, BackColor = Color.FromArgb(30, 38, 48), Visible = false }; _fill = new Panel { Left = 0, Top = 0, Width = 0, Height = 4, BackColor = Blue }; _bar.Controls.Add(_fill); Controls.Add(_bar);
-        _say = Say(remove ? "Files you made yourself are never touched." : "No administrator rights needed. Nothing is sent anywhere.", 42, ClientSize.Height - 104, 10, Mist); _say.AutoSize = false; _say.Size = new Size(516, 44); _go = Press(remove ? "Remove" : "Install", 418, ClientSize.Height - 54, 140, true); _go.Click += async delegate { await Go(); }; AcceptButton = _go;
-        HandleCreated += delegate { int on = 1, ground = 0x120D0A; DwmSetWindowAttribute(Handle, 20, ref on, 4); DwmSetWindowAttribute(Handle, 35, ref ground, 4); }; FormClosing += (s, e) => { if (_busy) e.Cancel = true; };
+        else { _a = Tick("Also delete my memory, keys and models", 124, false); }
+        _bar = new Panel { Left = 44, Top = ClientSize.Height - 128, Width = 512, Height = 4, BackColor = Color.FromArgb(16, 36, 66), Visible = false }; _fill = new Panel { Left = 0, Top = 0, Width = 0, Height = 4, BackColor = Blue }; _bar.Controls.Add(_fill); Controls.Add(_bar);
+        _say = Say(remove ? "Files you made yourself are never touched." : "No administrator rights needed. Nothing is sent anywhere.", 42, ClientSize.Height - 114, 10, Mist); _say.AutoSize = false; _say.Size = new Size(516, 52); _go = Press(remove ? "Remove" : "Install", 418, ClientSize.Height - 54, 140, true); _go.Click += async delegate { await Go(); }; AcceptButton = _go;
+        HandleCreated += delegate { int on = 1, ground = 0x1E0D05; DwmSetWindowAttribute(Handle, 20, ref on, 4); DwmSetWindowAttribute(Handle, 35, ref ground, 4); }; FormClosing += (s, e) => { if (_busy) e.Cancel = true; };
+    }
+    /// <summary>The SKYRA icon in the corner, carried inside the setup file itself.</summary>
+    void Mark()
+    {
+        try { using (var s = typeof(Window).Assembly.GetManifestResourceStream("skyra_icon.png")) if (s != null) Controls.Add(new PictureBox { Image = new Bitmap(Image.FromStream(s), 72, 72), Left = 36, Top = 18, Width = 72, Height = 72, SizeMode = PictureBoxSizeMode.Zoom, BackColor = Color.Transparent }); } catch (Exception) { }
     }
     Label Say(string t, int x, int y, float size, Color c) { var l = new Label { Text = t, Left = x, Top = y, AutoSize = true, ForeColor = c, Font = new Font("Segoe UI", size) }; Controls.Add(l); return l; }
     CheckBox Tick(string t, int y, bool on) { var c = new CheckBox { Text = t, Left = 44, Top = y, AutoSize = true, Checked = on, ForeColor = Ice }; Controls.Add(c); return c; }
-    Button Press(string t, int x, int y, int w, bool main) { var b = new Button { Text = t, Left = x, Top = y, Width = w, Height = 34, FlatStyle = FlatStyle.Flat, ForeColor = main ? Ground : Ice, BackColor = main ? Blue : Ground }; b.FlatAppearance.BorderColor = main ? Blue : Color.FromArgb(60, 72, 86); Controls.Add(b); return b; }
+    Button Press(string t, int x, int y, int w, bool main) { var b = new Button { Text = t, Left = x, Top = y, Width = w, Height = 34, FlatStyle = FlatStyle.Flat, ForeColor = main ? Ground : Ice, BackColor = main ? Blue : Ground }; b.FlatAppearance.BorderColor = main ? Blue : Color.FromArgb(40, 90, 140); Controls.Add(b); return b; }
 
     async Task Go()
     {
